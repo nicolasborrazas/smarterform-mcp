@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact (no page reload)</title>
+  </head>
+  <body>
+    <!-- JSON mode: works on the Free plan, from any origin. Replace YOUR_FORM_ID. -->
+    <form id="contact">
+      <label>Name <input type="text" name="name" required></label>
+      <label>Email <input type="email" name="email" required></label>
+      <label>Message <textarea name="message" required></textarea></label>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button type="submit">Send</button>
+      <p id="status" role="status"></p>
+    </form>
+    <script>
+      const form = document.getElementById("contact");
+      const status = document.getElementById("status");
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        status.textContent = "Sending...";
+        try {
+          const res = await fetch("https://www.smarterform.dev/api/submit/YOUR_FORM_ID", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          });
+          const data = await res.json(); // { ok: true } or { ok: false, error: "..." }
+          status.textContent = data.ok ? "Thanks! We got your message." : data.error;
+          if (data.ok) form.reset();
+        } catch {
+          status.textContent = "Could not send. Please try again.";
+        }
+      });
+    </script>
+  </body>
+</html>

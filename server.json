@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nicolasborrazas/smarterform",
+  "title": "SmarterForm",
+  "description": "Create forms, add them to a website and read the answers. Works with a site's own HTML form.",
+  "version": "1.1.0",
+  "websiteUrl": "https://www.smarterform.dev",
+  "repository": {
+    "url": "https://github.com/nicolasborrazas/smarterform-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.smarterform.dev/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by a SmarterForm API key (sf_...), created in SmarterForm, Settings, Connect your AI.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://www.smarterform.dev/api/mcp/public"
+    }
+  ]
+}

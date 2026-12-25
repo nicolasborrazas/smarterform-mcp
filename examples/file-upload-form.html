@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Apply</title>
+  </head>
+  <body>
+    <!--
+      File inputs need SmarterForm Pro. Up to 5 files of 4 MB each (4.3 MB per submission).
+      _next: a page of this same site (any plan), or a page the form's owner allowed (Pro).
+      Replace YOUR_FORM_ID with the id of your "own HTML" form.
+    -->
+    <form action="https://www.smarterform.dev/api/submit/YOUR_FORM_ID" method="POST" enctype="multipart/form-data">
+      <label>Name <input type="text" name="name" required></label>
+      <label>Email <input type="email" name="email" required></label>
+      <label>CV (PDF, up to 4 MB) <input type="file" name="cv" accept=".pdf,.doc,.docx"></label>
+      <!-- Page to open after sending. -->
+      <input type="hidden" name="_next" value="/thanks">
+      <!-- Spam trap: leave it empty and hidden. -->
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button type="submit">Send</button>
+    </form>
+  </body>
+</html>

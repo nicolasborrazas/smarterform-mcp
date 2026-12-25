@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact</title>
+  </head>
+  <body>
+    <!-- Works on the Free plan. Replace YOUR_FORM_ID with the id of your "own HTML" form. -->
+    <form action="https://www.smarterform.dev/api/submit/YOUR_FORM_ID" method="POST">
+      <label>Name <input type="text" name="name" required></label>
+      <label>Email <input type="email" name="email" required></label>
+      <label>Message <textarea name="message" required></textarea></label>
+      <!-- Spam trap: leave it empty and hidden. -->
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button type="submit">Send</button>
+    </form>
+  </body>
+</html>

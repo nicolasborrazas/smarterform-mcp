@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "smarterform": {
+      "type": "http",
+      "url": "https://www.smarterform.dev/api/mcp/public"
+    }
+  }
+}
